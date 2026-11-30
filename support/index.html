@@ -41,6 +41,27 @@
       <h2>How do I translate something I can’t select — an image, a game, a video?</h2>
       <p>Use <strong>Translate Screen Area</strong> from the menu bar (or its hotkey) and draw a box around the text. Awnsy reads it on-device and translates it.</p>
 
+      <h2>How do I translate a call, a video or a podcast?</h2>
+      <p>Press ⌥⌘R or choose <strong>Translate Speech</strong> from the menu bar. Next to the Record button, pick what to listen to: the microphone, this Mac’s sound, or both. The translation appears in the window a few seconds after the words are spoken. Press Record again to stop.</p>
+
+      <h2>Does it work with my calling app?</h2>
+      <p>Yes. Awnsy listens to the sound your Mac itself plays, so it does not matter which app the call is in. Nothing joins the call, and the other people see nothing.</p>
+
+      <h2>Why does macOS ask for access to the microphone and to audio recording?</h2>
+      <p>Without it Awnsy cannot hear the speech. Microphone access is for translating your own voice; system audio recording is for translating what your Mac plays. macOS asks the first time you turn a source on, and you can change the answer in System Settings → Privacy &amp; Security.</p>
+
+      <h2>Where does the audio of my calls go?</h2>
+      <p>Nowhere. Speech is recognized on your Mac; the audio is not sent anywhere and is not saved. If you translate with a cloud model, the provider receives only the transcribed text. More in the <a href="../privacy/index.html">Privacy Policy</a>.</p>
+
+      <h2>Which languages does speech translation understand?</h2>
+      <p>It depends on the speech model you pick in Settings → Models. We measured both on an M1 MacBook Air, language by language, and published the tables: <a href="../speech-recognition/nemotron-3-5-streaming/index.html">Nemotron 3.5 Streaming</a> and <a href="../speech-recognition/whisper-large-v3-turbo/index.html">Whisper large-v3 turbo</a>. Each shows how well a language is recognized and how long a sentence takes.</p>
+
+      <h2>Why does the translation lag behind the speech?</h2>
+      <p>Awnsy waits for the end of a sentence so it can translate the whole thought, not single words. That is usually a few seconds. <strong>Draft Translation</strong> in Settings → Models shows a rough translation while the sentence is still being spoken.</p>
+
+      <h2>What do I need to download for speech translation?</h2>
+      <p>The speech models download once, about 1&nbsp;GB. After that, speech translation works offline as long as you translate with the built-in model.</p>
+
       <h2>Why does Translate Screen Area come out garbled for my language?</h2>
       <p>Awnsy reads the screen with Apple’s on-device text recognition, which supports <a href="https://www.apple.com/macos/feature-availability/" rel="noopener">a set of languages</a> that grows with each macOS release (Latin scripts, Cyrillic, Chinese, Japanese, Korean, Arabic, Thai and more). For languages it doesn’t recognize yet, use regular text translation instead — it works with every language.</p>
 
@@ -48,7 +69,7 @@
       <p>No. The built-in on-device model works right away, offline. For top quality you can optionally add your own OpenAI or Anthropic key in Settings → Models.</p>
 
       <h2>Is Awnsy free? What does Awnsy Pro add?</h2>
-      <p>Text translation is free and unlimited. Translate Screen Area comes with 10 free translations; <strong>Awnsy Pro</strong> unlocks it fully and adds a custom translation prompt for cloud models. Pro is available as a monthly or yearly subscription, or a one-time Lifetime purchase — current prices are shown in the app under Settings → Awnsy Pro.</p>
+      <p>Text translation is free and unlimited. Translate Screen Area and Translate Speech come with 10 free uses each; <strong>Awnsy Pro</strong> unlocks them fully and adds a custom translation prompt for cloud models. Pro is available as a monthly or yearly subscription, or a one-time Lifetime purchase — current prices are shown in the app under Settings → Awnsy Pro.</p>
 
       <h2>Where is my API key stored?</h2>
       <p>Locally on your Mac, in the macOS Keychain. It’s never sent to us.</p>

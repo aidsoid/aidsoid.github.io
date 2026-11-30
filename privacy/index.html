@@ -25,7 +25,7 @@
 
     <main class="prose up">
       <h1>Privacy Policy</h1>
-      <p class="eff">Effective date: 30 August 2026</p>
+      <p class="eff">Effective date: 30 November 2026</p>
 
       <p class="lead">Awnsy (“the app”) is a macOS translation utility made by Alexey Doroshenko (“we”, “us”). This policy explains what happens to your data when you use Awnsy. In short: <strong>we run no servers and collect no personal data.</strong> Awnsy works without an account.</p>
 
@@ -34,12 +34,19 @@
 
       <h2>Text you translate</h2>
       <ul>
-        <li><strong>Cloud models (OpenAI / Anthropic):</strong> if you choose a cloud model, the text you translate — selected text, clipboard contents, or text recognized from a screen area — is sent directly from your Mac to that provider’s API using <em>your own</em> API key, in order to produce the translation. This data is processed under that provider’s privacy policy, not ours. See <a href="https://openai.com/policies/privacy-policy" rel="noopener">OpenAI</a> and <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic</a>.</li>
+        <li><strong>Cloud models (OpenAI / Anthropic):</strong> if you choose a cloud model, the text you translate — selected text, clipboard contents, text recognized from a screen area, or text transcribed from speech — is sent directly from your Mac to that provider’s API using <em>your own</em> API key, in order to produce the translation. This data is processed under that provider’s privacy policy, not ours. See <a href="https://openai.com/policies/privacy-policy" rel="noopener">OpenAI</a> and <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic</a>.</li>
         <li><strong>On-device model:</strong> if you choose the built-in on-device model, translation happens entirely on your Mac. The text is not sent anywhere and works offline.</li>
       </ul>
 
       <h2>Translate Screen Area</h2>
       <p>When you select a region of the screen, a screenshot of that region is processed <strong>locally on your Mac</strong> (using Apple’s on-device text recognition) to extract the text. The image itself is never transmitted by Awnsy. The recognized text is then translated according to the model you have chosen (see above).</p>
+
+      <h2>Translate Speech</h2>
+      <p>When you turn on speech translation, Awnsy listens to the source you choose yourself: the microphone, the sound your Mac is playing (the other person on a call, a video), or both. macOS asks for permission the first time you turn each source on, and you can withdraw it at any time in System Settings.</p>
+      <p>The audio is processed <strong>only on your Mac</strong>. Speech recognition and telling the speakers apart are done by models that run on the device. Awnsy does not transmit the audio anywhere and does not save it: it is held in memory while a session is running and discarded when you stop it.</p>
+      <p>The transcribed text is translated by the model you have chosen (see above). With the built-in on-device model the text does not leave your Mac either. With a cloud model, the provider receives the transcribed text, never the audio.</p>
+      <p>Awnsy listens only while a session is running. It never starts one by itself and does not keep listening in the background after you stop.</p>
+      <p>If you translate a conversation with other people, you are responsible for following the laws and rules that apply to you and to them.</p>
 
       <h2>Your API keys</h2>
       <p>Any API keys you enter are stored locally on your device in the macOS Keychain. They are never sent to us and are used only to talk to the provider you selected.</p>
@@ -49,6 +56,7 @@
 
       <h2>Third parties</h2>
       <p>The only third parties that ever receive your content are the translation provider you yourself select and configure (OpenAI or Anthropic) and Apple (for purchases). We do not share data with anyone else — we never hold it in the first place. Each of these providers processes data under its own published privacy policy, which provides protection of your data no less stringent than described here. No analytics tools, advertising networks, or other third-party SDKs receive any of your data.</p>
+      <p>The built-in models are downloaded from Hugging Face the first time you use them. While a model downloads, that service sees your IP address, as any site you download a file from does. Your text, screenshots and audio are not sent there.</p>
 
       <h2>Data retention and deletion</h2>
       <p>We retain nothing. Translated text is displayed to you and discarded; Awnsy keeps no history and no logs of your content. Your settings and API keys are stored only on your device (in the app’s preferences and the macOS Keychain) and are removed when you delete the app. To delete all data Awnsy holds, simply delete the app.</p>
