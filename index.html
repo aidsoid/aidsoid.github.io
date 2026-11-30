@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Awnsy — Translate anything on your Mac</title>
-<meta name="description" content="A menu-bar translator for macOS. Select text or draw a box around anything on your screen and get an instant translation. Private on-device model, or bring your own key.">
+<title>Awnsy: translate calls, videos and your screen on Mac</title>
+<meta name="description" content="A menu-bar translator for macOS. Live translation of calls, videos and podcasts, plus any text on your screen. Private on-device models, or bring your own key.">
 <link rel="canonical" href="https://awnsy.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Awnsy">
-<meta property="og:title" content="Awnsy — Translate anything on your Mac">
-<meta property="og:description" content="Select text or draw a box around anything on your screen and get an instant translation. Private on-device model, or bring your own key.">
+<meta property="og:title" content="Awnsy: translate calls, videos and your screen on Mac">
+<meta property="og:description" content="Live translation of calls, videos and podcasts, plus any text on your screen. Private on-device models, or bring your own key.">
 <meta property="og:url" content="https://awnsy.com/">
 <meta property="og:image" content="https://awnsy.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
   "name": "Awnsy",
   "operatingSystem": "macOS 15 or later (Apple silicon)",
   "applicationCategory": "UtilitiesApplication",
-  "description": "A menu-bar translator for macOS. Select text or draw a box around anything on your screen and get an instant translation. Private on-device model, or bring your own key.",
+  "description": "A menu-bar translator for macOS. Live translation of calls, videos and podcasts, plus any text on your screen. Private on-device models, or bring your own key.",
   "url": "https://awnsy.com/",
   "image": "https://awnsy.com/assets/og.jpg",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -85,10 +85,72 @@
   }
   .ghost:hover { color: var(--ink); }
 
+  /* ---------- live call stage (hero) ----------
+     Two speakers above a real recording of Awnsy's window. The cards follow the video's own
+     clock, and each speaker's colour is the stripe Awnsy gives their lines in the recording.
+     The stage is kept close to the recording's own size (1000 px, a 500 pt window at 2x) so the
+     window stays sharp instead of being stretched. */
+  .stage { position: relative; margin: 54px auto 0; max-width: 580px; --her: #a8c6ed; --him: #eebe90; }
+  .speakers { display: flex; gap: 12px; margin-bottom: 18px; }
+  .who {
+    position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-radius: 18px; text-align: left;
+    background: var(--glass); border: 1px solid var(--line);
+    transition: background .35s, border-color .35s;
+  }
+  .who.her { --tone: var(--her); } .who.him { --tone: var(--him); }
+  .who.on { border-color: color-mix(in srgb, var(--tone) 70%, transparent); background: color-mix(in srgb, var(--tone) 9%, transparent); }
+  .who .dot {
+    flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--tone); color: #14121a; font-weight: 700; font-size: 18px;
+  }
+  .who .meta { min-width: 0; line-height: 1.3; }
+  .who .meta strong { display: block; font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
+  .who .meta span { display: block; font-size: 13px; color: var(--muted); }
+  .who .meta .state-live, .who.on .meta .state-idle { display: none; }
+  .who.on .meta .state-live { display: block; }
+  .wave { margin-left: auto; display: flex; align-items: center; gap: 3px; height: 34px; }
+  .wave i { width: 3px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.2); }
+  .who.on .wave i { background: var(--tone); animation: talk .9s ease-in-out infinite; }
+  .who.on .wave i:nth-child(2) { animation-delay: -.62s } .who.on .wave i:nth-child(3) { animation-delay: -.31s }
+  .who.on .wave i:nth-child(4) { animation-delay: -.78s } .who.on .wave i:nth-child(5) { animation-delay: -.12s }
+  .who.on .wave i:nth-child(6) { animation-delay: -.5s }  .who.on .wave i:nth-child(7) { animation-delay: -.24s }
+  @keyframes talk { 0%,100% { height: 5px } 35% { height: 30px } 65% { height: 14px } }
+
+  .window { position: relative; container-type: inline-size; }
+  /* The glow takes the colours of the window's own rim, so the window reads as the light source. */
+  .window::before {
+    content: ""; position: absolute; inset: 6% -6% -10%; z-index: -1; filter: blur(70px); opacity: .5;
+    background: conic-gradient(from 200deg at 50% 50%, #19c8f0, #3b6bff, #a23bff, #ff2e93, #ff5a5a, #19c8f0);
+  }
+  .window video, .window img.still {
+    display: block; width: 100%; height: auto; aspect-ratio: 1000 / 472;
+    border-radius: 1.9cqw; box-shadow: 0 30px 70px rgba(0,0,0,.6);
+  }
+  .stage-note { margin-top: 18px; color: var(--muted); font-size: 13.5px; text-align: center; }
+
+  /* ---------- what live translation does ----------
+     Set as the rows of Awnsy's own conversation view: a coloured stripe, then the line. */
+  .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 900px; margin: 0 auto; }
+  .row {
+    position: relative; padding: 20px 24px 20px 28px; border-radius: 14px; text-align: left;
+    background: linear-gradient(180deg, var(--glass-strong), var(--glass)); border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .row::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #a8c6ed; }
+  .row:nth-child(even)::before { background: #eebe90; }
+  .row h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 5px; }
+  .row p { color: var(--muted); font-size: 14.5px; }
+  .start-line {
+    display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap;
+    margin-top: 28px; color: var(--muted); font-size: 14px;
+  }
+  .start-line .keys { margin-top: 0; }
+
   /* ---------- demo scene ---------- */
   .scene {
     position: relative;
-    margin: 58px auto 0;
+    margin: 44px auto 0;
     max-width: 880px;
     min-height: 380px;
   }
@@ -122,23 +184,26 @@
   .marquee i:nth-child(3) { left: -3px; bottom: -3px; border-width: 0 0 3px 3px; border-bottom-left-radius: 6px; }
   .marquee i:nth-child(4) { right: -3px; bottom: -3px; border-width: 0 3px 3px 0; border-bottom-right-radius: 6px; }
 
-  /* translation popup — a real screenshot of the app's window (text erased), with the
-     translation typed over it. Sized with container units so the overlay scales with the shot. */
+  /* translation popup: a real screenshot of the app's window, its text erased, with the same
+     translation typed back over it once the scene is on screen. Sized with container units so
+     the typed line scales with the shot and sits where the app drew it. */
   .popup-shot {
     position: absolute; right: 0; top: 26%;
     width: min(58%, 430px);
     container-type: inline-size;
     transform: rotate(.6deg);
     filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)) drop-shadow(0 0 34px rgba(233,77,176,.14));
+    transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.3,1);
   }
   .popup-shot img { display: block; width: 100%; height: auto; }
+  .scene.wait .popup-shot { opacity: 0; transform: translateY(18px) rotate(.6deg); }
   .typed-overlay {
-    position: absolute; left: 5.5%; right: 5.5%; top: 27%;
-    color: #ddd; font-size: 3.55cqw; line-height: 1.42; letter-spacing: .01em;
-    text-align: left;
+    position: absolute; left: 3.95cqw; top: 10.9cqw; white-space: nowrap;
+    color: #e6e6e6; font-size: 3.42cqw; line-height: 1.3; text-align: left;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
   }
   .caret {
-    display: inline-block; width: 2px; height: 1.05em; vertical-align: -0.14em;
+    display: inline-block; width: 2px; height: 1.05em; vertical-align: -0.16em;
     background: var(--pink); margin-left: 2px;
     animation: blink 1s steps(1) infinite;
   }
@@ -203,7 +268,8 @@
   .closing p { color: var(--muted); margin-bottom: 28px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .marquee, .caret { animation: none !important; }
+    .marquee, .caret, .who.on .wave i { animation: none !important; }
+    .popup-shot { transition: none; }
     .card:hover, .mas-badge:hover, .featured-badge:hover { transform: none; }
   }
 
@@ -211,7 +277,12 @@
     .scene { min-height: 0; }
     .doc-shot { margin-right: 0; transform: none; }
     .popup-shot { position: relative; width: 100%; right: auto; top: auto; margin-top: -30px; transform: none; }
+    .scene.wait .popup-shot { transform: translateY(18px); }
     .card, .card.wide { grid-column: span 6; }
+    .rows { grid-template-columns: 1fr; }
+    .wave { display: none; }
+    .who { padding: 12px 14px; gap: 10px; }
+    .who .dot { width: 38px; height: 38px; font-size: 16px; }
   }
 </style>
 </head>
@@ -231,8 +302,8 @@
 
     <main>
     <header class="hero">
-      <h1 class="up d1">Translate <span class="grad">anything</span> on&nbsp;your&nbsp;screen.</h1>
-      <p class="sub up d2">A menu-bar translator for macOS. Select text — or draw a box around a photo, a PDF, a game, a subtitle — and get an instant translation. Even where you can’t select it.</p>
+      <h1 class="up d1">Translate <span class="grad">anything</span> you see or&nbsp;hear.</h1>
+      <p class="sub up d2">A menu-bar translator for macOS. It translates calls, videos and podcasts while they play, and any text on your screen, even where you can’t select it. Private and on-device by default.</p>
       <div class="cta-row up d3">
         <!-- APP_STORE_URL: replace the id below with the app's Apple ID
              (App Store Connect → App Information → Apple ID). Same link in the closing section. -->
@@ -242,17 +313,70 @@
       </div>
       <p class="cta-meta up d3"><span>Free to download</span><span>macOS 15 or later</span><span>Apple silicon</span></p>
 
-      <div class="scene up d4" aria-hidden="true">
+      <div class="stage up d4">
+        <div class="speakers" aria-hidden="true">
+          <div class="who her" id="whoHer">
+            <div class="dot">L</div>
+            <div class="meta"><strong>Lucía</strong><span class="state-idle">Listening</span><span class="state-live">Speaking Spanish</span></div>
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="who him" id="whoHim">
+            <div class="dot">M</div>
+            <div class="meta"><strong>Mateo</strong><span class="state-idle">Listening</span><span class="state-live">Speaking Spanish</span></div>
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="window">
+          <video id="liveCall" muted playsinline loop preload="metadata" poster="assets/live-call.jpg" width="1000" height="472"
+                 aria-label="Awnsy's window translating a Spanish call into English: Well, a quick update, we're moving the launch to Friday. Friday works, but we need the final designs by Wednesday.">
+            <source src="assets/live-call.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="stage-note">A real recording of Awnsy translating a Spanish call, at its actual speed.</p>
+      </div>
+    </header>
+
+    <section class="section" id="live">
+      <h2>Follow the call. Skip the “sorry, could you repeat that?”</h2>
+      <p class="lead">Awnsy listens to what your Mac plays and writes the translation a few seconds behind the speaker.</p>
+      <div class="rows">
+        <div class="row">
+          <h3>Calls and meetings</h3>
+          <p>It hears the sound of your Mac itself, so it works with whatever app the call is in. Nothing joins the call, and nothing changes for the other side.</p>
+        </div>
+        <div class="row">
+          <h3>Videos and podcasts</h3>
+          <p>Play a lecture, an interview or a stream in another language and read along while it plays.</p>
+        </div>
+        <div class="row">
+          <h3>Who said what</h3>
+          <p>Each speaker gets a color, so a conversation stays a conversation. Your own voice can be translated too.</p>
+        </div>
+        <div class="row">
+          <h3>It stays on your Mac</h3>
+          <p>Speech is recognized on your Mac. The audio of your calls never leaves it, and it works offline once the models are in.</p>
+        </div>
+      </div>
+      <div class="start-line">
+        <div class="keys"><span class="key">⌥</span><span class="key">⌘</span><span class="key">R</span></div>
+        <span>starts listening. Speech models download once, about 1&nbsp;GB.</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>And everything on your screen.</h2>
+      <p class="lead">Select text, or draw a box around a photo, a PDF, a game, a subtitle. Even where you can’t select it.</p>
+      <div class="scene" id="scene" aria-hidden="true">
         <div class="doc-shot">
-          <img src="assets/source.webp" alt="" width="1252" height="736" decoding="async">
+          <img src="assets/source.webp" alt="" width="1252" height="736" decoding="async" loading="lazy">
           <span class="marquee"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="popup-shot">
-          <img src="assets/popup.webp" alt="" width="740" height="290" decoding="async">
+          <img src="assets/popup.png" alt="" width="760" height="300" decoding="async" loading="lazy">
           <div class="typed-overlay"><span id="typed"></span><span class="caret" id="caret"></span></div>
         </div>
       </div>
-    </header>
+    </section>
 
     <section class="section">
       <h2>Small app. Serious reach.</h2>
@@ -272,7 +396,7 @@
         <div class="card">
           <div class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v1.8"/></svg></div>
           <h3>Private by default</h3>
-          <p>The built-in model runs entirely on your Mac. Offline. No account, no key, no telemetry.</p>
+          <p>The built-in models run entirely on your Mac: translation, text recognition and speech. Offline. No account, no key, no telemetry.</p>
         </div>
         <div class="card">
           <div class="glyph">✦</div>
@@ -291,7 +415,7 @@
     <section class="closing">
       <img src="icon.png" alt="Awnsy app icon" width="92" height="92">
       <h2>Meet Awnsy.</h2>
-      <p>Free on the Mac App Store. Awnsy Pro unlocks unlimited screen translation.</p>
+      <p>Free on the Mac App Store. Awnsy Pro unlocks unlimited screen and speech translation.</p>
       <div class="cta-row">
         <a class="mas-badge" href="https://apps.apple.com/app/id6805945103"><img src="assets/mas-badge.svg" alt="Download on the Mac App Store" width="156" height="40"></a>
       </div>
@@ -319,21 +443,47 @@
   </div>
 
   <script>
-    // Types the demo translation into the popup once on load. Skipped (text shown
-    // immediately) when the visitor prefers reduced motion.
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // The live-call recording plays muted on a loop; the two speaker cards follow its clock.
+    // The spans are when each line is spoken in the recording, in seconds. With reduced motion
+    // the video does not start by itself: its poster is the finished translation.
     (function () {
-      var text = "Cherry blossom season.";
+      var video = document.getElementById("liveCall");
+      var speakers = [
+        { el: document.getElementById("whoHer"), from: 0.5, to: 4.3 },
+        { el: document.getElementById("whoHim"), from: 4.85, to: 9.7 }
+      ];
+      if (calm) { video.controls = true; return; }
+      function follow() {
+        var t = video.currentTime;
+        speakers.forEach(function (s) { s.el.classList.toggle("on", !video.paused && t >= s.from && t < s.to); });
+        requestAnimationFrame(follow);
+      }
+      video.play().then(follow, function () { video.controls = true; });
+    })();
+
+    // The translation popup comes in when its scene scrolls into view, and the translation is
+    // typed into it, once. Without the observer, or with reduced motion, the text is simply there.
+    (function () {
+      var text = "Cherry blossom season";
+      var scene = document.getElementById("scene");
       var el = document.getElementById("typed");
       var caret = document.getElementById("caret");
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        el.textContent = text; caret.remove(); return;
-      }
-      var i = 0;
-      setTimeout(function tick() {
-        el.textContent = text.slice(0, ++i);
-        if (i < text.length) setTimeout(tick, 34 + Math.random() * 46);
-        else setTimeout(function () { caret.style.display = "none"; }, 1800);
-      }, 900);
+      if (calm || !("IntersectionObserver" in window)) { el.textContent = text; caret.remove(); return; }
+      scene.classList.add("wait");
+      var seen = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        seen.disconnect();
+        scene.classList.remove("wait");
+        var i = 0;
+        setTimeout(function tick() {
+          el.textContent = text.slice(0, ++i);
+          if (i < text.length) setTimeout(tick, 34 + Math.random() * 46);
+          else setTimeout(function () { caret.style.display = "none"; }, 1800);
+        }, 900);
+      }, { rootMargin: "0px 0px -25% 0px" });
+      seen.observe(scene);
     })();
   </script>
 </body>
